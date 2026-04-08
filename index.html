@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Selena ❤️</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    overflow: hidden;
+}
+
+/* glowing title */
+.glow {
+    font-size: 28px;
+    color: #ff4d6d;
+    text-shadow: 0 0 10px #ff4d6d, 0 0 20px #ff4d6d;
+    margin-bottom: 15px;
+}
+
+/* box */
+.box {
+    background: white;
+    padding: 30px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+    z-index: 10;
+}
+
+/* buttons */
+button {
+    padding: 10px 20px;
+    margin: 10px;
+    border: none;
+    border-radius: 10px;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+#yes {
+    background: #ff4d6d;
+    color: white;
+}
+
+#no {
+    background: #ccc;
+    position: relative;
+}
+
+/* hearts */
+.heart {
+    position: absolute;
+    color: red;
+    animation: float 5s linear infinite;
+}
+
+@keyframes float {
+    0% {transform: translateY(100vh);}
+    100% {transform: translateY(-10vh);}
+}
+
+/* typing effect */
+.typing {
+    border-right: 2px solid black;
+    white-space: nowrap;
+    overflow: hidden;
+    animation: typing 4s steps(40) forwards;
+}
+
+@keyframes typing {
+    from {width: 0}
+    to {width: 100%}
+}
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-love.mp3" type="audio/mpeg">
+</audio>
+
+<div class="box" id="main">
+    <div class="glow">Selena ❤️</div>
+    <h1 class="typing">Will you be my girlfriend? 💖</h1>
+    <button id="yes">Yes 💖</button>
+    <button id="no">No 😢</button>
+</div>
+
+<script>
+// floating hearts
+setInterval(() => {
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.className = "heart";
+    heart.style.left = Math.random()*100 + "vw";
+    heart.style.fontSize = (10 + Math.random()*25) + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 5000);
+}, 300);
+
+// running NO button
+const noBtn = document.getElementById("no");
+noBtn.addEventListener("mouseover", () => {
+    noBtn.style.position = "absolute";
+    noBtn.style.left = Math.random()*80 + "vw";
+    noBtn.style.top = Math.random()*80 + "vh";
+});
+
+// YES click
+document.getElementById("yes").onclick = function() {
+
+    document.getElementById("main").innerHTML = `
+        <div class="glow">Selena ❤️</div>
+        <h1>❤️ You said YES ❤️</h1>
+        <p id="letter"></p>
+    `;
+
+    let text = `
+From the moment we started talking...
+
+I didn’t expect you to become this important to me.
+
+But somehow, you did.
+
+You make me feel happy, calm, and understood
+in a way I can’t explain.
+
+I like the way you think,
+the way you talk,
+and just... you.
+
+With everything you’ve been through,
+I just want to be someone who makes things easier for you,
+not harder.
+
+Someone you can talk to,
+feel safe with,
+and just be yourself around.
+
+I don’t want anything fake or complicated.
+
+I just want something real with you.
+
+So yeah…
+
+I’m choosing you ❤️
+    `;
+
+    let i = 0;
+    function typing() {
+        if (i < text.length) {
+            document.getElementById("letter").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typing, 30);
+        }
+    }
+    typing();
+
+    // confetti
+    for (let i = 0; i < 120; i++) {
+        let conf = document.createElement("div");
+        conf.innerHTML = "🎉";
+        conf.style.position = "absolute";
+        conf.style.left = Math.random()*100 + "vw";
+        conf.style.top = Math.random()*100 + "vh";
+        document.body.appendChild(conf);
+        setTimeout(() => conf.remove(), 3000);
+    }
+};
+</script>
+
+</body>
+</html>
